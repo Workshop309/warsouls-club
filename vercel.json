@@ -1,5 +1,29 @@
 {
   "routes": [
-    { "src": "/", "dest": "/warsouls.html" }
+    {
+      "src": "^/$",
+      "has": [{ "type": "host", "value": "warsouls-eg.com" }],
+      "status": 308,
+      "headers": { "Location": "https://www.warsouls-eg.com/" }
+    },
+    {
+      "src": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?$",
+      "has": [{ "type": "host", "value": "warsouls-eg.com" }],
+      "status": 308,
+      "headers": { "Location": "https://www.warsouls-eg.com/$1" }
+    },
+    {
+      "src": "^/$",
+      "has": [{ "type": "host", "value": "warsouls-club.vercel.app" }],
+      "status": 308,
+      "headers": { "Location": "https://www.warsouls-eg.com/" }
+    },
+    {
+      "src": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?$",
+      "has": [{ "type": "host", "value": "warsouls-club.vercel.app" }],
+      "status": 308,
+      "headers": { "Location": "https://www.warsouls-eg.com/$1" }
+    },
+    { "src": "^/$", "dest": "/warsouls.html" }
   ]
 }
